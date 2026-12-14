@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免费看51dht_在线影视资源索引_高清片单与观影指南</title>
+<meta name="description" content="免费看51dht 提供清晰的影视资源索引与高清片单，涵盖热门剧集、电影推荐、观影技巧与资料科普，帮助影迷快速找到想看的作品与观看思路。">
+<meta name="keywords" content="免费看51dht,在线影视索引,高清片单,观影指南">
+<meta property="og:title" content="免费看51dht 在线影视资源索引与观影指南">
+<meta property="og:description" content="免费看51dht 提供清晰的影视资源索引与高清片单，涵盖热门剧集、电影推荐与观影技巧。">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --brand:#1f4e79;
+    --brand-2:#0e7c86;
+    --brand-3:#2fa8a0;
+    --ink:#16212b;
+    --ink-2:#3a4a58;
+    --muted:#5d6f7d;
+    --line:#d6e2e8;
+    --bg:#f4f8fa;
+    --card:#ffffff;
+    --accent:#e0653a;
+    --radius:14px;
+    --shadow:0 6px 24px rgba(22,33,43,.08);
+    --shadow-hover:0 12px 32px rgba(22,33,43,.16);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand-2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+  h1{font-size:clamp(1.5rem,3.6vw,2.4rem)}
+  h2{font-size:clamp(1.25rem,2.6vw,1.75rem)}
+  h3{font-size:clamp(1.05rem,1.9vw,1.25rem)}
+  p{margin:0 0 1em}
+  .wrap{width:min(1160px,92vw);margin:0 auto}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:8px;top:8px;background:#fff;padding:8px 14px;border-radius:8px;z-index:99}
+
+  /* 顶部 */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+  .logo{
+    font-weight:800;font-size:1.15rem;letter-spacing:.5px;
+    color:var(--brand);white-space:nowrap;
+    display:flex;align-items:center;gap:.45rem;
+  }
+  .logo .dot{
+    width:12px;height:12px;border-radius:50%;
+    background:linear-gradient(135deg,var(--brand-2),var(--brand-3));
+    display:inline-block;
+  }
+  nav.main{margin-left:auto}
+  nav.main ul{display:flex;gap:.3rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+  nav.main a{
+    display:block;padding:.4rem .7rem;border-radius:8px;
+    color:var(--ink-2);font-size:.94rem;
+  }
+  nav.main a:hover,nav.main a:focus{background:#e7f1f4;color:var(--brand);text-decoration:none}
+  .nav-toggle{
+    display:none;margin-left:auto;background:var(--brand);color:#fff;
+    border:0;border-radius:10px;padding:.5rem .8rem;font-size:.95rem;cursor:pointer;
+  }
+  @media(max-width:860px){
+    .nav-toggle{display:block}
+    nav.main{
+      position:absolute;left:0;right:0;top:100%;
+      background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:var(--shadow);
+      display:none;padding:.6rem 0;
+    }
+    nav.main.open{display:block}
+    nav.main ul{flex-direction:column;gap:.15rem;width:92vw;margin:0 auto}
+    nav.main a{padding:.7rem .8rem}
+  }
+
+  /* Hero */
+  .hero{
+    position:relative;color:#fff;overflow:hidden;
+    background:linear-gradient(120deg,#123b5c 0%,#1f4e79 45%,#0e7c86 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:auto -10% -60% auto;
+    width:60vw;height:60vw;border-radius:50%;
+    background:radial-gradient(circle,rgba(47,168,160,.35),transparent 65%);
+    pointer-events:none;
+  }
+  .hero .inner{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;
+    align-items:center;padding:3.2rem 0 3.6rem;position:relative;z-index:1;
+  }
+  .hero h1{color:#fff;margin-bottom:.5em}
+  .hero p.lead{color:#d8ecf0;font-size:1.02rem;max-width:44ch}
+  .hero .kpis{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;list-style:none;margin:1.2rem 0 0;padding:0}
+  .hero .kpis li{font-size:.92rem;color:#cfe6ea}
+  .hero .kpis strong{display:block;font-size:1.35rem;color:#fff}
+  .hero-art{
+    border-radius:var(--radius);overflow:hidden;box-shadow:0 20px 46px rgba(4,24,38,.45);
+    border:1px solid rgba(255,255,255,.18);
+  }
+  @media(max-width:860px){
+    .hero .inner{grid-template-columns:1fr;padding:2.2rem 0 2.6rem}
+    .hero-art{order:-1}
+  }
+
+  /* 通用 section */
+  section{padding:3rem 0}
+  section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{max-width:62ch;margin-bottom:1.8rem}
+  .sec-head .eyebrow{
+    display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.12em;
+    color:var(--brand-2);text-transform:uppercase;margin-bottom:.4rem;
+  }
+  .sec-head p{color:var(--muted);margin:0}
+
+  /* 卡片网格 */
+  .grid{display:grid;gap:1.4rem}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .grid-4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:1024px){
+    .grid-3,.grid-4{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:640px){
+    .grid-3,.grid-2,.grid-4{grid-template-columns:1fr}
+  }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);
+    transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+    display:flex;flex-direction:column;
+  }
+  .card:hover,.card:focus-within{
+    transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#bcd7de;
+  }
+  .card .thumb{aspect-ratio:16/10;overflow:hidden;background:#dbe9ee}
+  .card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+  .card:hover .thumb img{transform:scale(1.05)}
+  .card .body{padding:1.1rem 1.2rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+  .card h3{margin:0;font-size:1.06rem}
+  .card p{margin:0;color:var(--muted);font-size:.92rem}
+  .tagrow{display:flex;flex-wrap:wrap;gap:.4rem}
+  .tag{
+    font-size:.76rem;padding:.18rem .55rem;border-radius:999px;
+    background:#e7f1f4;color:var(--brand-2);border:1px solid #cfe4e8;
+  }
+  .tag.hot{background:#fdeee8;color:var(--accent);border-color:#f6d2c4}
+  .card .foot{margin-top:auto;display:flex;align-items:center;gap:.7rem;padding-top:.4rem}
+
+  /* 按钮 */
+  .btn{
+    display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;
+    border:1px solid var(--brand-2);background:var(--brand-2);color:#fff;
+    padding:.5rem .95rem;border-radius:10px;font-size:.9rem;font-family:inherit;
+    transition:background .2s,transform .15s,box-shadow .2s;
+  }
+  .btn:hover{background:#0a6570}
+  .btn:active{transform:scale(.97)}
+  .btn.ghost{background:#fff;color:var(--brand-2)}
+  .btn.ghost:hover{background:#eaf5f6}
+  .btn.like.on{background:var(--accent);border-color:var(--accent)}
+  .btn:focus-visible{outline:3px solid #9fd3d0;outline-offset:2px}
+  .mini{font-size:.82rem;color:var(--muted)}
+
+  /* 搜索/筛选 */
+  .toolbar{
+    display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;
+    margin-bottom:1.6rem;
+  }
+  .search{
+    flex:1 1 260px;display:flex;align-items:center;gap:.5rem;
+    background:#fff;border:1px solid var(--line);border-radius:12px;padding:.45rem .7rem;
+  }
+  .search input{
+    border:0;outline:0;flex:1;font-size:.95rem;font-family:inherit;
+    background:transparent;color:var(--ink);padding:.3rem 0;
+  }
+  .search input:focus-visible{outline:0}
+  .search:focus-within{border-color:var(--brand-3);box-shadow:0 0 0 3px rgba(47,168,160,.18)}
+  .chips{display:flex;flex-wrap:wrap;gap:.45rem}
+  .chip{
+    cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    border-radius:999px;padding:.34rem .85rem;font-size:.86rem;font-family:inherit;
+    transition:.2s;
+  }
+  .chip:hover{background:#eaf5f6;border-color:#bcd7de}
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .empty{
+    padding:1.4rem;border:1px dashed var(--line);border-radius:var(--radius);
+    text-align:center;color:var(--muted);background:#fff;
+  }
+
+  /* 资讯列表 */
+  .news{display:grid;gap:1rem}
+  .news.item{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.1rem 1.25rem;box-shadow:var(--shadow);
+    transition:box-shadow .2s,border-color .2s;
+  }
+  .news.item:hover{box-shadow:var(--shadow-hover);border-color:#bcd7de}
+  .news.item h3{margin:.15rem 0 .35rem}
+  .news.item time{font-size:.8rem;color:var(--brand-2);font-weight:600}
+  .news.item p{margin:0;color:var(--muted);font-size:.93rem}
+
+  /* 投稿弹窗 / 举报弹窗 */
+  dialog{
+    border:0;border-radius:16px;padding:0;max-width:min(560px,92vw);
+    box-shadow:0 24px 60px rgba(6,26,40,.35);background:#fff;color:var(--ink);
+  }
+  dialog::backdrop{background:rgba(10,26,38,.55)}
+  .dlg-head{
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:1rem 1.25rem;border-bottom:1px solid var(--line);background:#f2f8fa;
+  }
+  .dlg-head h3{margin:0;font-size:1.1rem}
+  .dlg-body{padding:1.15rem 1.25rem 1.35rem}
+  .dlg-body label{display:block;font-size:.86rem;font-weight:600;margin:.7rem 0 .3rem}
+  .dlg-body input,.dlg-body textarea,.dlg-body select{
+    width:100%;font-family:inherit;font-size:.94rem;padding:.55rem .7rem;
+    border:1px solid var(--line);border-radius:9px;background:#fbfdfe;color:var(--ink);
+  }
+  .dlg-body textarea{min-height:96px;resize:vertical}
+  .dlg-body input:focus,.dlg-body textarea:focus,.dlg-body select:focus{
+    outline:0;border-color:var(--brand-3);box-shadow:0 0 0 3px rgba(47,168,160,.18);
+  }
+  .dlg-foot{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1.1rem}
+  .iconbtn{
+    border:0;background:transparent;font-size:1.3rem;line-height:1;cursor:pointer;
+    color:var(--muted);padding:.2rem .5rem;border-radius:8px;
+  }
+  .iconbtn:hover{background:#e7f1f4;color:var(--brand)}
+  .form-note{font-size:.8rem;color:var(--muted);margin-top:.6rem}
+
+  /* FAQ */
+  .faq{display:grid;gap:.7rem;max-width:820px}
+  .faq details{
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .faq summary{
+    cursor:pointer;padding:.9rem 1.15rem;font-weight:600;list-style:none;
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:1.25rem;color:var(--brand-2);line-height:1}
+  .faq details[open] summary::after{content:"–"}
+  .faq details[open] summary{border-bottom:1px solid var(--line);background:#f6fafb}
+  .faq .ans{padding:.9rem 1.15rem 1.1rem;color:var(--muted);font-size:.94rem}
+  .faq .ans p:last-child{margin:0}
+
+  /* 评论 */
+  .comments{max-width:820px;display:grid;gap:.9rem}
+  .cmt{
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:.9rem 1.1rem;box-shadow:var(--shadow);
+  }
+  .cmt .who{display:flex;align-items:center;gap:.6rem;font-size:.86rem}
+  .cmt .who b{color:var(--ink)}
+  .cmt .who span{color:var(--muted)}
+  .cmt p{margin:.45rem 0 0;font-size:.94rem;color:var(--ink-2)}
+  .avatar{
+    width:30px;height:30px;border-radius:50%;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--brand-2),var(--brand-3));
+    color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:700;
+  }
+
+  /* 复制/Toast */
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+    background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+    font-size:.9rem;box-shadow:0 12px 30px rgba(0,0,0,.28);
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:200;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* 回到顶部 */
+  #toTop{
+    position:fixed;right:18px;bottom:22px;z-index:90;
+    width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+    background:var(--brand);color:#fff;font-size:1.2rem;
+    box-shadow:0 8px 22px rgba(15,44,66,.35);
+    opacity:0;visibility:hidden;transition:.25s;
+  }
+  #toTop.show{opacity:1;visibility:visible}
+  #toTop:hover{background:var(--brand-2)}
+
+  /* 页脚 */
+  footer.site{
+    background:#0f2a3d;color:#c9dfe6;padding:2.6rem 0 1.6rem;font-size:.92rem;
+  }
+  footer.site a{color:#a8d6dc}
+  footer.site a:hover{color:#fff}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+  @media(max-width:760px){.foot-grid{grid-template-columns:1fr;gap:1.5rem}}
+  footer.site h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+  footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+  .foot-bottom{
+    margin-top:2rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.12);
+    display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:space-between;
+    color:#93b6c1;font-size:.84rem;
+  }
+  .disclaimer{font-size:.82rem;color:#8fb0bb;line-height:1.7}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a href="#top" class="logo" aria-label="免费看51dht 首页"><span class="dot"></span>免费看51dht</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">关于本站</a></li>
+        <li><a href="#library">精选片单</a></li>
+        <li><a href="#guide">观影指南</a></li>
+        <li><a href="#news">影视资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#talk">影迷讨论</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="heroTitle" style="padding:0">
+    <div class="wrap inner">
+      <div>
+        <span class="eyebrow" style="color:#8fe0db;font-size:.8rem;font-weight:700;letter-spacing:.14em">影视索引 · 高清片单 · 观影指南</span>
+        <h1 id="heroTitle">免费看51dht：一份给影迷的在线影视索引与观影指南</h1>
+        <p class="lead">免费看51dht 是一个面向中文影迷的影视资源信息整理站点。我们把热门剧集、口碑电影、纪录片与经典修复片按主题归档，配合剧情简介、看点解析和理性观影提示，让你在片海里更快找到真正想看的那一部。</p>
+        <ul class="kpis">
+          <li><strong>1,200+</strong>条主题片单索引</li>
+          <li><strong>38</strong>个类型与地区标签</li>
+          <li><strong>每日</strong>更新资讯与解读</li>
+        </ul>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=70" width="900" height="600" alt="影院座位与银幕光影，象征免费看51dht 的影视索引与观影氛围" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">关于本站</span>
+        <h2 id="aboutTitle">免费看51dht 想解决什么问题</h2>
+        <p>信息越多，选择越难。免费看51dht 把分散的影视线索整理成可检索、可筛选、可讨论的索引，帮助观众从“不知道看什么”走到“知道为什么看”。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=700&q=70" width="700" height="440" alt="电影胶片与放映设备，对应免费看51dht 的片源信息整理" loading="lazy"></div>
+          <div class="body">
+            <h3>主题化索引</h3>
+            <p>按“悬疑烧脑”“都市情感”“科幻世界观”“家庭治愈”等主题组织片单，减少无目的翻找，让免费看51dht 成为查找影视信息的起点。</p>
+            <div class="tagrow"><span class="tag">片单归档</span><span class="tag">类型标签</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=70" width="700" height="440" alt="观众在影厅中观看影片，体现免费看51dht 的观影体验关注" loading="lazy"></div>
+          <div class="body">
+            <h3>理性观影提示</h3>
+            <p>每份片单附带时长、适看人群与节奏说明。免费看51dht 鼓励先了解作品气质，再决定投入哪个夜晚的两小时。</p>
+            <div class="tagrow"><span class="tag">适看人群</span><span class="tag hot">观影节奏</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=700&q=70" width="700" height="440" alt="放映厅内整齐的座椅与灯光，代表免费看51dht 的社区讨论氛围" loading="lazy"></div>
+          <div class="body">
+            <h3>影迷讨论区</h3>
+            <p>在“影迷讨论”板块交换观后感、分享冷门佳作。免费看51dht 更看重观点碰撞，而不是单纯堆砌条目。</p>
+            <div class="tagrow"><span class="tag">观后感</span><span class="tag">冷门佳作</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 精选片单 -->
+  <section class="alt" id="library" aria-labelledby="libraryTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">精选片单</span>
+        <h2 id="libraryTitle">免费看51dht 本周主题片单</h2>
+        <p>下面是近期整理并持续维护的影视主题卡片，支持搜索与标签筛选，帮助你快速定位想看的方向。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search">
+          <span aria-hidden="true">🔍</span>
+          <label class="skip" for="q">搜索片单</label>
+          <input id="q" type="search" placeholder="搜索片名、类型或关键词，如“悬疑”“家庭”" autocomplete="off">
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="标签筛选">
+          <button class="chip" data-tag="全部" aria-pressed="true">全部</button>
+          <button class="chip" data-tag="悬疑" aria-pressed="false">悬疑</button>
+          <button class="chip" data-tag="科幻" aria-pressed="false">科幻</button>
+          <button class="chip" data-tag="家庭" aria-pressed="false">家庭</button>
+          <button class="chip" data-tag="纪录" aria-pressed="false">纪录</button>
+          <button class="chip" data-tag="经典" aria-pressed="false">经典</button>
+        </div>
+      </div>
+
+      <div class="grid grid-3" id="cardGrid">
+        <article class="card" data-tags="悬疑 经典" data-key="雾港回声 悬疑 经典 推理">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=70" width="700" height="440" alt="免费看51dht 悬疑片单《雾港回声》的影厅氛围示意" loading="lazy"></div>
+          <div class="body">
+            <h3>雾港回声</h3>
+            <p>一桩旧案、一座多雾的海港、一段被反复改写的证词。免费看51dht 为本片整理了时间线梳理，适合喜欢边看边推理的观众。</p>
+            <div class="tagrow"><span class="tag">悬疑</span><span class="tag">推理</span><span class="tag hot">烧脑</span></div>
+            <div class="foot">
+              <button class="btn like" data-like="雾港回声" aria-pressed="false">👍 <span class="n">128</span></button>
+              <button class="btn ghost copy" data-copy="免费看51dht 片单：雾港回声">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="科幻" data-key="星环之外 科幻 宇宙 冒险">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=700&q=70" width="700" height="440" alt="免费看51dht 科幻片单《星环之外》的宇宙星环意象" loading="lazy"></div>
+          <div class="body">
+            <h3>星环之外</h3>
+            <p>以行星环为舞台的硬科幻故事，讨论记忆复写与身份连续性。免费看51dht 附有世界观名词表，降低理解门槛。</p>
+            <div class="tagrow"><span class="tag">科幻</span><span class="tag">宇宙</span><span class="tag">世界观</span></div>
+            <div class="foot">
+              <button class="btn like" data-like="星环之外" aria-pressed="false">👍 <span class="n">96</span></button>
+              <button class="btn ghost copy" data-copy="免费看51dht 片单：星环之外">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="家庭" data-key="夏日厨房 家庭 治愈 美食">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=70" width="700" height="440" alt="免费看51dht 家庭片单《夏日厨房》的餐桌食物场景" loading="lazy"></div>
+          <div class="body">
+            <h3>夏日厨房</h3>
+            <p>三代人围绕一间小餐馆的日常修复。免费看51dht 认为它适合周末晚饭后观看，节奏温和，情绪落点清晰。</p>
+            <div class="tagrow"><span class="tag">家庭</span><span class="tag">治愈</span><span class="tag">美食</span></div>
+            <div class="foot">
+              <button class="btn like" data-like="夏日厨房" aria-pressed="false">👍 <span class="n">211</span></button>
+              <button class="btn ghost copy" data-copy="免费看51dht 片单：夏日厨房">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="纪录" data-key="手艺人 纪录 人文 非遗">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=700&q=70" width="700" height="440" alt="免费看51dht 纪录片单《手艺人》的手工制作现场" loading="lazy"></div>
+          <div class="body">
+            <h3>手艺人</h3>
+            <p>跟随五位匠人记录慢工细作的一年。免费看51dht 为纪录片单补充了拍摄背景与后续访谈线索，适合人文向观众。</p>
+            <div class="tagrow"><span class="tag">纪录</span><span class="tag">人文</span><span class="tag">非遗</span></div>
+            <div class="foot">
+              <button class="btn like" data-like="手艺人" aria-pressed="false">👍 <span class="n">74</span></button>
+              <button class="btn ghost copy" data-copy="免费看51dht 片单：手艺人">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="经典 悬疑" data-key="长夜列车 经典 悬疑 黑白">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=700&q=70" width="700" height="440" alt="免费看51dht 经典片单《长夜列车》的夜间列车与站台" loading="lazy"></div>
+          <div class="body">
+            <h3>长夜列车</h3>
+            <p>黑白影像中的封闭空间叙事，台词密度高。免费看51dht 建议搭配“人物关系图”一起看，会更清楚它的伏笔结构。</p>
+            <div class="tagrow"><span class="tag">经典</span><span class="tag">悬疑</span><span class="tag">黑白</span></div>
+            <div class="foot">
+              <button class="btn like" data-like="长夜列车" aria-pressed="false">👍 <span class="n">163</span></button>
+              <button class="btn ghost copy" data-copy="免费看51dht 片单：长夜列车">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="科幻 家庭" data-key="纸月亮计划 科幻 家庭 亲子">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=700&q=70" width="700" height="440" alt="免费看51dht 科幻家庭片单《纸月亮计划》的地球与星轨" loading="lazy"></div>
+          <div class="body">
+            <h3>纸月亮计划</h3>
+            <p>把太空梦讲给孩子的亲子向科幻。免费看51dht 标注了适合年龄与少量敏感场景，方便家长提前判断。</p>
+            <div class="tagrow"><span class="tag">科幻</span><span class="tag">家庭</span><span class="tag">亲子</span></div>
+            <div class="foot">
+              <button class="btn like" data-like="纸月亮计划" aria-pressed="false">👍 <span class="n">58</span></button>
+              <button class="btn ghost copy" data-copy="免费看51dht 片单：纸月亮计划">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty" id="emptyHint" hidden>没有匹配的片单，试着更换关键词或点击“全部”。</div>
+
+      <div style="margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.7rem">
+        <button class="btn" id="openSubmit" type="button">投稿推荐一部作品</button>
+        <button class="btn ghost" id="openReport" type="button">内容反馈</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 观影指南 -->
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">观影指南</span>
+        <h2 id="guideTitle">用免费看51dht 的方法挑片，少踩雷</h2>
+        <p>挑片不是玄学。把需求拆成几个可判断的维度，再回到索引里核对，就能显著提高命中率。以下四点来自免费看51dht 编辑团队的日常整理经验。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card" style="padding:1.4rem 1.5rem">
+          <h3>一、先定时长，再定情绪</h3>
+          <p>工作日的夜晚适合 90 分钟以内的轻叙事，周末则可以安排长片或剧集连看。免费看51dht 在片单里保留了时长与节奏标签，先按可用时间过滤，能避免看到一半被迫中断。</p>
+          <p class="mini">建议：把“今晚有多久”写在便签上，再打开片单。</p>
+        </article>
+        <article class="card" style="padding:1.4rem 1.5rem">
+          <h3>二、类型标签交叉使用</h3>
+          <p>单一类型容易审美疲劳。“悬疑 + 家庭”“科幻 + 亲子”这类交叉标签往往能挖到更有层次的片子。免费看51dht 的筛选器支持多标签组合，先从两个标签开始试。</p>
+          <p class="mini">建议：每次筛选不超过三个标签，保留探索空间。</p>
+        </article>
+        <article class="card" style="padding:1.4rem 1.5rem">
+          <h3>三、先读简介，再决定投入</h3>
+          <p>简介不是剧透，而是预期管理。免费看51dht 的简介会写清楚作品的情绪底色和叙事方式，比如“慢热”“多线并行”“章节体”，帮助你在开始前建立合理预期。</p>
+          <p class="mini">建议：注意简介里的节奏词，它们比评分更能说明观感。</p>
+        </article>
+        <article class="card" style="padding:1.4rem 1.5rem">
+          <h3>四、看完留一句短评</h3>
+          <p>短评是给自己的备忘，也是给别人的线索。免费看51dht 鼓励在讨论区写一句“这部片子适合谁”，比单纯打分更有参考价值，也更符合社区交流的目的。</p>
+          <p class="mini">建议：一句话写清“适合谁 + 不适合谁”。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 资讯 -->
+  <section class="alt" id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">影视资讯</span>
+        <h2 id="newsTitle">免费看51dht 近期观察与片单更新</h2>
+        <p>以下为站点内容维护与影视话题观察的整理，帮助影迷了解哪些方向正在被讨论、哪些片单刚刚补充。</p>
+      </div>
+      <div class="news">
+        <article class="news item">
+          <time datetime="2026-12-02">2026-12-02</time>
+          <h3>冬季片单上线：慢节奏与室内叙事成为关键词</h3>
+          <p>本周免费看51dht 新增“冬夜室内叙事”主题，收录以对话推进、场景集中的作品，适合天气转冷后在家观看。片单同时标注了适合连看与适合单独观看的条目。</p>
+        </article>
+        <article class="news item">
+          <time datetime="2026-11-28">2026-11-28</time>
+          <h3>悬疑类索引补充时间线工具</h3>
+          <p>针对多时间线叙事作品，免费看51dht 在悬疑片单中加入了简化时间线说明，帮助观众在观看后复盘伏笔，而不是在观看前被动获取答案。</p>
+        </article>
+        <article class="news item">
+          <time datetime="2026-11-21">2026-11-21</time>
+          <h3>纪录片单元迎来集中更新</h3>
+          <p>人文与手工艺题材纪录片在近期讨论度上升。免费看51dht 梳理了五部适合入门观看的纪录片，并补充了拍摄背景资料，方便观众建立上下文。</p>
+        </article>
+        <article class="news item">
+          <time datetime="2026-11-14">2026-11-14</time>
+          <h3>亲子观影提示规范调整</h3>
+          <p>免费看51dht 对“亲子”标签下的条目统一补充了适看年龄与敏感场景说明，减少家长在选择前的反复试错，也让片单信息更完整。</p>
+        </article>
+        <article class="news item">
+          <time datetime="2026-11-06">2026-11-06</time>
+          <h3>经典修复片单新增黑白单元</h3>
+          <p>围绕黑白影像与封闭空间叙事，免费看51dht 整理了一批经典作品，并在简介中说明画面比例与声音修复情况，方便对影像质感敏感的观众参考。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faqTitle">关于免费看51dht 的常见疑问</h2>
+        <p>点击问题展开答案。若仍有疑问，可通过下方的内容反馈入口提交。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>免费看51dht 是做什么的网站？</summary>
+          <div class="ans"><p>免费看51dht 是一个影视信息索引与观影参考站点，主要整理主题片单、作品简介、类型标签与观影提示，帮助影迷更高效地决定看什么、怎么看。</p></div>
+        </details>
+        <details>
+          <summary>片单里的信息多久更新一次？</summary>
+          <div class="ans"><p>核心片单每周回顾一次，资讯与标签调整按需进行。遇到明显过时或标注不准确的内容，欢迎通过反馈入口告知，我们会核对后更新。</p></div>
+        </details>
+        <details>
+          <summary>如何快速找到自己想看的类型？</summary>
+          <div class="ans"><p>使用片单区的搜索框输入片名或类型词，或点击“悬疑、科幻、家庭、纪录、经典”等标签按钮进行筛选。搜索与标签可以叠加使用，结果会即时更新。</p></div>
+        </details>
+        <details>
+          <summary>是否接受影迷投稿推荐？</summary>
+          <div class="ans"><p>接受。点击“投稿推荐一部作品”填写作品名称、类型和一句推荐理由即可。编辑会评估内容完整度与片单契合度，合适的作品会进入后续整理流程。</p></div>
+        </details>
+        <details>
+          <summary>片单中的“适看人群”提示可靠吗？</summary>
+          <div class="ans"><p>该提示基于作品公开简介与编辑观感整理，属于参考性质。不同观众的接受度不同，如有亲子共看需求，建议先阅读简介中的敏感场景说明再做判断。</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 讨论 -->
+  <section class="alt" id="talk" aria-labelledby="talkTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">影迷讨论</span>
+        <h2 id="talkTitle">在免费看51dht 交换一句观后感</h2>
+        <p>好片单来自真实观感。下面是近期影迷留下的短评，你也可以展开评论并参与讨论。</p>
+      </div>
+      <div class="comments" id="comments">
+        <article class="cmt">
+          <div class="who"><span class="avatar">林</span><b>林间放映员</b><span>· 2 小时前</span></div>
+          <p>《雾港回声》的时间线确实需要梳理，第二遍看才发现第一幕的细节早有交代。免费看51dht 的时间线说明挺克制，没有直接给结论。</p>
+        </article>
+        <article class="cmt">
+          <div class="who"><span class="avatar">周</span><b>周末片单党</b><span>· 昨天</span></div>
+          <p>《夏日厨房》适合晚饭后看。节奏不急，但情绪落点很清楚。我给家里人也推荐了，算是最近看得最舒服的一部。</p>
+        </article>
+        <article class="cmt">
+          <div class="who"><span class="avatar">阿</span><b>阿青</b><span>· 3 天前</span></div>
+          <p>纪录片《手艺人》拍得踏实，免费看51dht 补的拍摄背景资料很有用，看完再去回看片中的工作台细节，感受完全不同。</p>
+        </article>
+      </div>
+      <div style="margin-top:1.4rem;display:flex;flex-wrap:wrap;gap:.7rem">
+        <button class="btn" id="expandCmt" type="button" aria-expanded="false">展开更多讨论</button>
+        <button class="btn ghost" id="openReport2" type="button">举报不当内容</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>免费看51dht</h3>
+        <p class="disclaimer">免费看51dht 为影视信息索引与观影参考站点，内容以片单整理、类型标签、观影提示与社区讨论为主，不提供任何音视频文件的存储与传播服务。页面中出现的作品名称与情节描述仅用于信息整理与评论用途，请观众通过合法渠道欣赏影视作品。</p>
+      </div>
+      <div>
+        <h3>站内导航</h3>
+        <ul>
+          <li><a href="#about">关于本站</a></li>
+          <li><a href="#library">精选片单</a></li>
+          <li><a href="#guide">观影指南</a></li>
+          <li><a href="#news">影视资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>参与方式</h3>
+        <ul>
+          <li><a href="#library" id="footSubmit">投稿推荐作品</a></li>
+          <li><a href="#faq">查看常见问题</a></li>
+          <li><a href="#talk">加入影迷讨论</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 免费看51dht · 影视索引与观影指南</span>
+      <span>关键词：免费看51dht · 在线影视索引 · 高清片单</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部" title="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 投稿弹窗 -->
+<dialog id="submitDlg" aria-labelledby="submitTitle">
+  <div class="dlg-head">
+    <h3 id="submitTitle">投稿推荐一部作品</h3>
+    <button class="iconbtn" type="button" data-close="submitDlg" aria-label="关闭">×</button>
+  </div>
+  <form class="dlg-body" id="submitForm">
+    <label for="filmName">作品名称</label>
+    <input id="filmName" name="filmName" type="text" placeholder="例如：雾港回声" required>
+    <label for="filmType">类型标签</label>
+    <select id="filmType" name="filmType">
+      <option>悬疑</option><option>科幻</option><option>家庭</option><option>纪录</option><option>经典</option><option>其他</option>
+    </select>
+    <label for="filmWhy">一句推荐理由</label>
+    <textarea id="filmWhy" name="filmWhy" placeholder="说说它适合谁、为什么值得进入免费看51dht 的片单" required></textarea>
+    <p class="form-note">提交后仅作内部整理参考，不会公开展示联系方式。</p>
+    <div class="dlg-foot">
+      <button class="btn ghost" type="button" data-close="submitDlg">取消</button>
+      <button class="btn" type="submit">提交推荐</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- 反馈弹窗 -->
+<dialog id="reportDlg" aria-labelledby="reportTitle">
+  <div class="dlg-head">
+    <h3 id="reportTitle">内容反馈</h3>
+    <button class="iconbtn" type="button" data-close="reportDlg" aria-label="关闭">×</button>
+  </div>
+  <form class="dlg-body" id="reportForm">
+    <label for="reportKind">反馈类型</label>
+    <select id="reportKind" name="reportKind">
+      <option>信息有误</option><option>标签不准确</option><option>不当内容</option><option>链接失效</option><option>其他建议</option>
+    </select>
+    <label for="reportText">补充说明</label>
+    <textarea id="reportText" name="reportText" placeholder="请描述具体问题，便于我们核对修正" required></textarea>
+    <p class="form-note">感谢你帮助免费看51dht 保持内容准确。</p>
+    <div class="dlg-foot">
+      <button class="btn ghost" type="button" data-close="reportDlg">取消</button>
+      <button class="btn" type="submit">提交反馈</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"免费看51dht",
+      "url":"https://www.example-51dht-guide.cn/",
+      "description":"免费看51dht 提供影视资源索引、高清片单与观影指南，帮助影迷快速定位想看的作品。",
+      "inLanguage":"zh-CN",
+      "publisher":{"@type":"Organization","name":"免费看51dht 编辑团队"}
+    },
+    {
+      "@type":"Organization",
+      "name":"免费看51dht",
+      "description":"影视信息索引与观影参考站点，专注主题片单、类型标签与观影提示整理。",
+      "foundingDate":"2023"
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s,c){return (c||document).querySelector(s)};
+  var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+  /* Toast */
+  var toastEl = $('#toast'), toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = $('#navToggle'), mainNav = $('#mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '收起' : '菜单';
+  });
+  $$('#mainNav a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 860){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '菜单';
+      }
+    });
+  });
+
+  /* 片单搜索 + 标签筛选 */
+  var q = $('#q'), chips = $$('#chips .chip');
+  var cards = $$('#cardGrid .card');
+  var emptyHint = $('#emptyHint');
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var kw = (q.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tags = card.getAttribute('data-tags') || '';
+      var key = (card.getAttribute('data-key') || '') + ' ' + (card.textContent || '');
+      var okTag = activeTag === '全部' || tags.indexOf(activeTag) > -1;
+      var okKw = !kw || key.toLowerCase().indexOf(kw) > -1;
+      var show = okTag && okKw;
+      card.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    emptyHint.hidden = shown !== 0;
+  }
+  q.addEventListener('input', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  /* 点赞 */
+  $$('.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var nEl = $('.n', btn);
+      var n = parseInt(nEl.textContent, 10) || 0;
+      var on = btn.classList.toggle('on');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      nEl.textContent = on ? (n + 1) : Math.max(0, n - 1);
+      toast(on ? '已点赞：' + btn.getAttribute('data-like') : '已取消点赞');
+    });
+  });
+
+  /* 复制链接 */
+  $$('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy') || location.href;
+      var done = function(){
+        btn.textContent = '已复制 ✓';
+        toast('片单链接已复制到剪贴板');
+        setTimeout(function(){ btn.textContent = '复制链接'; }, 1800);
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){
+          fallbackCopy(text); done();
+        });
+      }else{
+        fallbackCopy(text); done();
+      }
+    });
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  /* 弹窗 */
+  function openDlg(id){
+    var d = document.getElementById(id);
+    if(d && typeof d.showModal === 'function'){ d.showModal(); }
+  }
+  $$('[data-close]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var d = document.getElementById(b.getAttribute('data-close'));
+      if(d) d.close();
+    });
+  });
+  ['submitDlg','reportDlg'].forEach(function(id){
+    var d = document.getElementById(id);
+    if(d){
+      d.addEventListener('click', function(e){
+        if(e.target === d) d.close();
+      });
+    }
+  });
+  function bindOpen(btn, id){
+    if(btn) btn.addEventListener('click', function(){ openDlg(id); });
+  }
+  bindOpen($('#openSubmit'), 'submitDlg');
+  bindOpen($('#openReport'), 'reportDlg');
+  bindOpen($('#openReport2'), 'reportDlg');
+  bindOpen($('#footSubmit'), 'submitDlg');
+
+  $('#submitForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = $('#filmName').value.trim();
+    document.getElementById('submitDlg').close();
+    this.reset();
+    toast('已收到推荐' + (name ? '：' + name : '') + '，感谢投稿');
+  });
+  $('#reportForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('reportDlg').close();
+    this.reset();
+    toast('反馈已提交，我们会尽快核对');
+  });
+
+  /* 展开评论 */
+  var extraComments = [
+    {initial:'陈', name:'陈年胶片', time:'· 4 天前', text:'《星环之外》的世界观名词表帮了大忙，第一集那些术语看得我一头雾水，对着表看顺畅多了。'},
+    {initial:'许', name:'许多话', time:'· 5 天前', text:'亲子向的《纸月亮计划》提示写得不错，年龄建议比较具体，比只写“适合全家观看”有用。'},
+    {initial:'何', name:'何须急', time:'· 1 周前', text:'经典黑白单元建议加一条画面比例说明，有些老片在宽屏设备上看会有黑边，提前知道就不会误会。'}
+  ];
+  var expanded = false;
+  $('#expandCmt').addEventListener('click', function(){
+    var btn = this;
+    if(!expanded){
+      extraComments.forEach(function(c){
+        var el = document.createElement('article');
+        el.className = 'cmt';
+        el.innerHTML = '<div class="who"><span class="avatar">' + c.initial + '</span><b>' + c.name + '</b><span>' + c.time + '</span></div><p>' + c.text + '</p>';
+        $('#comments').appendChild(el);
+      });
+      expanded = true;
+      btn.textContent = '收起讨论';
+      btn.setAttribute('aria-expanded','true');
+      toast('已展开 3 条影迷讨论');
+    }else{
+      var items = $$('#comments .cmt');
+      for(var i = items.length - 1; i >= 3; i--){ items[i].remove(); }
+      expanded = false;
+      btn.textContent = '展开更多讨论';
+      btn.setAttribute('aria-expanded','false');
+      toast('已收起讨论');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = $('#toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
